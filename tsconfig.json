@@ -5,6 +5,7 @@
     "moduleResolution": "NodeNext",
     "esModuleInterop": true,
     "strict": true,
+    "rootDir": "./src",
     "outDir": "build",
     "declaration": true,
     "sourceMap": true,

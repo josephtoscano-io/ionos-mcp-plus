@@ -22,11 +22,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 
-This is a Model Context Protocol (MCP) server that provides tools for interacting with IONOS APIs. It allows you to manage DNS zones, domains, and SSL certificates through simple commands.
+This is a Model Context Protocol (MCP) server that provides tools for interacting with IONOS APIs. It allows you to manage DNS zones, domains, SSL certificates, invoices, and email accounts through simple commands.
 
 ## Features
 
-The server provides tools for interacting with three main IONOS APIs:
+The server provides tools for interacting with five IONOS APIs:
 
 ### DNS API
 - List all DNS zones
@@ -42,6 +42,16 @@ The server provides tools for interacting with three main IONOS APIs:
 - Get details of a specific certificate
 - Create a new SSL certificate
 - Unassign a certificate
+
+### Billing API (Invoices)
+- List all invoices for your contract
+- Get details of a specific invoice
+
+### Email API
+- List all email accounts/mailboxes
+- Get details of a specific email account
+- Create a new email account
+- Delete an email account
 
 ## Prerequisites
 
@@ -83,7 +93,10 @@ Add the following configuration to the `mcpServers` object in the settings file:
       "command": "node",
       "args": ["./build/index.js"],
       "env": {
-        "IONOS_API_KEY": "your-ionos-api-key"
+        "IONOS_API_KEY": "your-ionos-api-key",
+        "IONOS_USERNAME": "your-ionos-username",
+        "IONOS_PASSWORD": "your-ionos-password",
+        "IONOS_CONTRACT_NUMBER": "your-contract-number"
       },
       "disabled": false,
       "autoApprove": []
@@ -92,17 +105,22 @@ Add the following configuration to the `mcpServers` object in the settings file:
 }
 ```
 
-Replace `your-ionos-api-key` with your IONOS API key.
+- `IONOS_API_KEY` — required for DNS, Domains, SSL, and Email tools. Format: `publicprefix.secret`
+- `IONOS_USERNAME` / `IONOS_PASSWORD` — required for invoice tools. Your IONOS account login credentials.
+- `IONOS_CONTRACT_NUMBER` — required for invoice tools. Find this in your IONOS account dashboard.
 
-## Getting an IONOS API Key
+## Getting Credentials
 
-To use the IONOS APIs, you need to:
+### IONOS API Key (DNS, Domains, SSL, Email)
 
 1. Sign up for API access on your IONOS account
-2. Create an API key through the IONOS developer portal
-3. Store the key securely in your MCP settings configuration
+2. Create an API key through the IONOS developer portal at https://developer.hosting.ionos.com
+3. The key format is `publicprefix.secret` — treat it like a password
 
-The API key format is `publicprefix.secret` and should be treated as sensitive credentials (like passwords).
+### Billing Credentials (Invoices)
+
+- **Username / Password**: Your standard IONOS account login credentials
+- **Contract Number**: Found in your IONOS control panel under account/contract details
 
 ## Usage
 
@@ -125,6 +143,18 @@ Once the MCP server is configured, you can use the following tools:
 - `get_certificate_details`: Get details of a specific certificate
 - `create_certificate`: Create a new SSL certificate
 - `delete_certificate`: Unassign a certificate
+
+### Billing API Tools
+
+- `list_invoices`: List all invoices for your contract
+- `get_invoice`: Get details of a specific invoice by ID
+
+### Email API Tools
+
+- `list_email_accounts`: List all email accounts/mailboxes
+- `get_email_account`: Get details of a specific email account
+- `create_email_account`: Create a new email account (email, password, optional quota in MB)
+- `delete_email_account`: Delete an email account
 
 ## Rate Limits
 
